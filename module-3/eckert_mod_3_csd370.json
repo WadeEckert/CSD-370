@@ -1,0 +1,747 @@
+{
+  "version": "2.3.0",
+  "summary": {
+    "title": "Eckert_CSD370",
+    "owner": "Wade Eckert",
+    "description": "STRIDE threat model for the MeCo web application. An external browser exchanges HTTPS traffic with the web server. The web server sends SQL commands to the database and receives database responses. The safeguards and priorities are assumptions for this classroom exercise.",
+    "id": 0
+  },
+  "detail": {
+    "configuration": {
+      "renderMarkdown": true
+    },
+    "contributors": [
+      {
+        "name": "Vianelis Martinez"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "CSD370",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.3.0",
+        "cells": [
+          {
+            "id": "88e747de-0163-4897-98a3-989bb8605b7c",
+            "shape": "trust-boundary-box",
+            "position": {
+              "x": 302,
+              "y": 35
+            },
+            "size": {
+              "width": 530,
+              "height": 290
+            },
+            "attrs": {
+              "label": {
+                "text": "MeCo Trust Boundary",
+                "refX": "25%"
+              },
+              "body": {
+                "stroke": "#444444",
+                "strokeWidth": 2,
+                "strokeDasharray": "7 4"
+              }
+            },
+            "visible": true,
+            "zIndex": -50,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "MeCo Trust Boundary",
+              "description": "Separates the external browser from the MeCo web server and SQL database.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 30,
+              "y": 125
+            },
+            "size": {
+              "width": 120,
+              "height": 104
+            },
+            "attrs": {
+              "text": {
+                "text": "Browser and\nActiveX Plug-Ins"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "6a61e3b8-4198-457f-bedf-bc970ebe11b5"
+                },
+                {
+                  "group": "right",
+                  "id": "d983559b-7de4-4d6c-aa8d-6bd3fc026f8c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5405b37d-f125-4490-845e-9453b2121a22"
+                },
+                {
+                  "group": "left",
+                  "id": "8857a4e4-5823-4a66-86aa-a7aed53889eb"
+                }
+              ]
+            },
+            "id": "3fdacf96-a8e9-4389-b491-9d21536ecabf",
+            "data": {
+              "name": "Browser and\nActiveX Plug-Ins",
+              "description": "External client shown as a process in the assignment example.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 350,
+              "y": 125
+            },
+            "size": {
+              "width": 104,
+              "height": 104
+            },
+            "attrs": {
+              "text": {
+                "text": "Web Server"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0363939e-4993-44bc-8a6e-32dc0d351fcd"
+                },
+                {
+                  "group": "right",
+                  "id": "46c4d350-f2c3-4009-8bf9-9feab0ee6fc9"
+                },
+                {
+                  "group": "bottom",
+                  "id": "23d5aa4c-1a47-4f86-8c77-a0b9a6c6bcc8"
+                },
+                {
+                  "group": "left",
+                  "id": "423ba8f6-b184-44f7-89f8-18ff649e4821"
+                }
+              ]
+            },
+            "id": "289726c8-14a2-431a-badb-9a8a9b51b647",
+            "data": {
+              "name": "Web Server",
+              "description": "Processes browser requests and issues commands to the SQL database.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isWebApplication": true
+            }
+          },
+          {
+            "position": {
+              "x": 654,
+              "y": 142
+            },
+            "size": {
+              "width": 142,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "SQL Database"
+              },
+              "topLine": {
+                "stroke": "#db3920",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#db3920",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a8d43d35-08f2-461c-8555-2c3ddfba9273"
+                },
+                {
+                  "group": "right",
+                  "id": "79a197db-6d94-463d-b7b4-4fed595c3d92"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e64cb63e-7777-4d4d-b060-8d5d601030a7"
+                },
+                {
+                  "group": "left",
+                  "id": "31707395-1755-4e35-a0e9-7cb3d0beba2f"
+                }
+              ]
+            },
+            "id": "aa0f490a-c0e8-4dc6-be4d-21a4c0d16ae6",
+            "data": {
+              "name": "SQL Database",
+              "description": "Stores application records and returns query results to the web server.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "number": 1,
+                  "id": "81b5cda9-cd6c-4ad0-93b2-c9fe46f6d649",
+                  "title": "Unauthorized record changes through SQL injection",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "description": "If the web server combines browser input with SQL command text, the database could treat that input as part of the command. This could cause unintended changes to application records.",
+                  "mitigation": "The model assumes the web server uses parameterized queries. As an additional safeguard, give its database account only the permissions needed for approved operations. Verify that the account cannot make schema changes."
+                },
+                {
+                  "number": 2,
+                  "id": "e1a80dae-d39f-45d3-b479-2596525ba0c5",
+                  "title": "Sensitive records exposed through database backups",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "description": "The model assumes database backups contain sensitive application records and that backup encryption and access restrictions have not yet been implemented. Unauthorized access to a backup could expose a full copy of the records.",
+                  "mitigation": "Planned: Encrypt backups using managed keys and restrict backup access to a dedicated backup role. Verify that an ordinary application account cannot read the backups and that the backup role can restore them."
+                },
+                {
+                  "number": 3,
+                  "id": "0f58ed05-239a-46f3-ac75-65a7713c4218",
+                  "title": "Database changes cannot be attributed to an individual",
+                  "type": "Repudiation",
+                  "modelType": "STRIDE",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "description": "The web server connects to the database through a service account. A database log that records only that shared identity may be insufficient to determine which signed-in user initiated a change.",
+                  "mitigation": "The model assumes the application records the authenticated user, action, record ID, timestamp, and request ID for record changes in a protected audit log. Verify that a sample change can be traced to the user without logging secrets."
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "HTTPS",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTPS",
+              "description": "Browser requests cross into the MeCo environment.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "b6c27efb-628b-4956-95a2-dbb5cc562b74",
+            "source": {
+              "cell": "3fdacf96-a8e9-4389-b491-9d21536ecabf"
+            },
+            "target": {
+              "cell": "289726c8-14a2-431a-badb-9a8a9b51b647"
+            },
+            "vertices": [
+              {
+                "x": 247,
+                "y": 106
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "HTTPS",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTPS",
+              "description": "Web responses cross back to the external browser.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "a74cf6c1-1ecf-431a-851c-fba1609a9fc3",
+            "source": {
+              "cell": "289726c8-14a2-431a-badb-9a8a9b51b647"
+            },
+            "target": {
+              "cell": "3fdacf96-a8e9-4389-b491-9d21536ecabf"
+            },
+            "vertices": [
+              {
+                "x": 247,
+                "y": 253
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "SQL Commands",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SQL Commands",
+              "description": "The web server sends SQL commands to the database.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "c0ea46fd-2211-4db1-8788-6655586376d3",
+            "source": {
+              "cell": "289726c8-14a2-431a-badb-9a8a9b51b647"
+            },
+            "target": {
+              "cell": "aa0f490a-c0e8-4dc6-be4d-21a4c0d16ae6"
+            },
+            "vertices": [
+              {
+                "x": 548,
+                "y": 107
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DB Responses",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DB Responses",
+              "description": "The database returns results or operation status.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "a7c7970e-461f-4bff-a048-72a63f0e4f6d",
+            "source": {
+              "cell": "aa0f490a-c0e8-4dc6-be4d-21a4c0d16ae6"
+            },
+            "target": {
+              "cell": "289726c8-14a2-431a-badb-9a8a9b51b647"
+            },
+            "vertices": [
+              {
+                "x": 548,
+                "y": 251
+              }
+            ]
+          }
+        ],
+        "description": "MeCo web application data flows and trust boundary."
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 3
+  }
+}
